@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>JC</title>
+    <style>
+        /* RESET & ESTILOS BASE COMPATÍVEIS COM SAFARI ANTIGO E ANDROID 6.0 */
+        * {
+            -webkit-box-sizing: border-box;
+            -moz-box-sizing: border-box;
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #090d16;
+            color: #f1f5f9;
+            min-height: 100vh;
+            display: -webkit-box;
+            display: -webkit-flex;
+            display: -ms-flexbox;
+            display: flex;
+            -webkit-box-orient: vertical;
+            -webkit-box-direction: normal;
+            -webkit-flex-direction: column;
+            -ms-flex-direction: column;
+            flex-direction: column;
+            -webkit-box-pack: justify;
+            -webkit-justify-content: space-between;
+            -ms-flex-pack: justify;
+            justify-content: space-between;
+            background-image: radial-gradient(circle, rgba(251, 146, 60, 0.06) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* TELAS E ESTRUTURA */
+        .app-screen {
+            display: none !important;
+            width: 100%;
+            max-width: 440px;
+            margin: 0 auto;
+            padding: 16px;
+            -webkit-box-orient: vertical;
+            -webkit-box-direction: normal;
+            -webkit-flex-direction: column;
+            -ms-flex-direction: column;
+            flex-direction: column;
+            -webkit-box-pack: justify;
+            -webkit-justify-content: space-between;
+            -ms-flex-pack: justify;
+            justify-content: space-between;
+            min-height: 100vh;
+        }
+
+        .app-screen.active {
+            display: -webkit-box !important;
+            display: -webkit-flex !important;
+            display: -ms-flexbox !important;
+            display: flex !important;
+        }
+
+        header {
+            text-align: center;
+            position: relative;
+            padding-top: 8px;
+            padding-bottom: 12px;
+        }
+
+        .header-top {
+            display: -webkit-box;
+            display: -webkit-flex;
+            display: -ms-flexbox;
+            display: flex;
+            -webkit-box-pack: justify;
+            -webkit-justify-content: space-between;
+            -ms-flex-pack: justify;
+            justify-content: space-between;
+            -webkit-box-align: center;
+            -webkit-align-items: center;
+            -ms-flex-align: center;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .btn-voltar {
+            background-color: rgba(30, 41, 59, 0.8);
+            border: 1px solid #334155;
+            color: #fb923c;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: -webkit-inline-box;
+            display: -webkit-inline-flex;
+            display: -ms-inline-flexbox;
+            display: inline-flex;
+            -webkit-box-align: center;
+            -webkit-align-items: center;
+            -ms-flex-align: center;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .badge-brand {
+            background-color: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(51, 65, 85, 0.6);
+            border-radius: 9999px;
+            padding: 4px 10px;
+            display: -webkit-inline-box;
+            display: -webkit-inline-flex;
+            display: -ms-inline-flexbox;
+            display: inline-flex;
+            -webkit-box-align: center;
+            -webkit-align-items: center;
+            -ms-flex-align: center;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .badge-brand span {
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            color: #cbd5e1;
+            text-transform: uppercase;
+        }
+
+        .title-main {
+            font-size: 20px;
+            font-weight: 800;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle-main {
+            font-size: 11px;
+            color: rgba(251, 146, 60, 0.85);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        main {
+            -webkit-box-flex: 1;
+            -webkit-flex: 1;
+            -ms-flex: 1;
+            flex: 1;
+            display: -webkit-box;
+            display: -webkit-flex;
+            display: -ms-flexbox;
+            display: flex;
+            -webkit-box-orient: vertical;
+            -webkit-box-direction: normal;
+            -webkit-flex-direction: column;
+            -ms-flex-direction: column;
+            flex-direction: column;
+            -webkit-box-pack: center;
+            -webkit-justify-content: center;
+            -ms-flex-pack: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 8px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 12px 0;
+            border-top: 1px solid rgba(30, 41, 59, 0.8);
+        }
+
+        footer p.brand {
+            font-size: 11px;
+            font-weight: 700;
+            color: #94a3b8;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        footer p.sub {
+            font-size: 9px;
+            color: #64748b;
+            margin-top: 2px;
+        }
+
+        /* CARDS E BOTÕES */
+        .card {
+            background-color: rgba(15, 23, 42, 0.95);
+            border: 1px solid #1e293b;
+            border-radius: 16px;
+            padding: 12px 14px;
+            -webkit-box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-header {
+            display: -webkit-box;
+            display: -webkit-flex;
+            display: -ms-flexbox;
+            display: flex;
+            -webkit-box-pack: justify;
+            -webkit-justify-content: space-between;
+            -ms-flex-pack: justify;
+            justify-content: space-between;
+            -webkit-box-align: center;
+            -webkit-align-items: center;
+            -ms-flex-align: center;
+            align-items: center;
+            font-size: 12px;
+            font-weight: 700;
+            color: #cbd5e1;
+            margin-bottom: 8px;
+        }
+
+        .card-header-left {
+            display: -webkit-box;
+            display: -webkit-flex;
+            display: -ms-flexbox;
+            display: flex;
+            -webkit-box-align: center;
+            -webkit-align-items: center;
+            -ms-flex-align: center;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tag-sync {
+            font-size: 9px;
+            background-color: rgba(249, 115, 22, 0.12);
+            color: #f97316;
+            border: 1px solid rgba(249, 115, 22, 0.25);
+            padding: 2px 8px;
+            border-radius: 9999px;
+            font-weight: 700;
+        }
+
+        /* INPUTS */
+        .field-group {
+            margin-top: 6px;
+        }
+
+        .field-label {
+            font-size: 10px;
+            color: #94a3b8;
+            font-weight: 500;
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: -webkit-box;
+            display: -webkit-flex;
+            display: -ms-flexbox;
+            display: flex;
+            -webkit-box-align: center;
+            -webkit-align-items: center;
+            -ms-flex-align: center;
+            align-items: center;
+        }
+
+        .input-field {
+            width: 100%;
+            background-color: rgba(9, 13, 22, 0.9);
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 8px 45px 8px 12px;
+            font-size: 15px;
+            font-weight: 700;
+            color: #ffffff;
+            text-align: right;
+            outline: none;
+            -webkit-appearance: none;
+            -moz-appearance: textfield;
+        }
+
+        .input-field:focus {
+            border-color: #fb923c;
+        }
+
+        .input-unit {
+            position: absolute;
+            right: 12px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #94a3b8;
+            pointer-events: none;
+        }
+
+        /* MENU PRINCIPAL */
+        .btn-hub {
+            width: 100%;
+            min-height: 80px;
+            background: #0f172a;
+            background: -webkit-linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border: 2px solid #334155;
+            border-radius: 16px;
+            padding: 14px;
+            display: -webkit-box;
+            display: -webkit-flex;
+            display: -ms-flexbox;
+            display: flex;
+            -webkit-box-align: center;
+            -webkit-align-items: center;
+            -ms-flex-align: center;
+            align-items: center;
+            -webkit-box-pack: justify;
+            -webkit-justify-content: space-between;
+            -ms-flex-pack: justify;
+            justify-content: space-between;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .btn-hub-content {
+            display: -webkit-box;
+            display: -webkit-flex;
+            display: -ms-flexbox;
+            display: flex;
+            -webkit-box-align: center;
+            -webkit-align-items: center;
+            -ms-flex-align: center;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .btn-hub-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background-color: rgba(249, 115, 22, 0.12);
+            border: 1px solid rgba(249, 115, 22, 0.35);
+            display: -webkit-box;
+            display: -webkit-flex;
+            display: -ms-flexbox;
+            display: flex;
+            -webkit-box-align: center;
+            -webkit-align-items: center;
+            -ms-flex-align: center;
+            align-items: center;
+            -webkit-box-pack: center;
+            -webkit-justify-content: center;
+            -ms-flex-pack: center;
+            justify-content: center;
+            color: #f97316;
+        }
+
+        .btn-hub-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+            display: block;
+        }
+
+        .btn-hub-sub {
+            font-size: 11px;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+
+        /* CARDS DE RESULTADO */
+        .card-result {
+            background: #064e3b;
+            background: -webkit-linear-gradient(135deg, #064e3b 0%, #022c22 50%, #0f172a 100%);
+            background: linear-gradient(135deg, #064e3b 0%, #022c22 50%, #0f172a 100%);
+            border: 2px solid rgba(16, 185, 129, 0.6);
+            border-radius: 16px;
+            padding: 14px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .result-title {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #34d399;
+            text-transform: uppercase;
+            display: -webkit-box;
+            display: -webkit-flex;
+            display: -ms-flexbox;
+            display: flex;
+            -webkit-box-align: center;
+            -webkit-align-items: center;
+            -ms-flex-align: center;
+            align-items: center;
+            -webkit-box-pack: center;
+            -webkit-justify-content: center;
+            -ms-flex-pack: center;
+            justify-content: center;
+            gap: 4px;
+            margin-bottom: 2px;
+        }
+
+        .result-value-container {
+            display: -webkit-box;
+            display: -webkit-flex;
+            display: -ms-flexbox;
+            display: flex;
+            -webkit-box-align: baseline;
+            -webkit-align-items: baseline;
+            -ms-flex-align: baseline;
+            align-items: baseline;
+            -webkit-box-pack: center;
+            -webkit-justify-content: center;
+            -ms-flex-pack: center;
+            justify-content: center;
+            gap: 6px;
+            margin: 4px 0;
+        }
+
+        .result-value {
+            font-size: 32px;
+            font-weight: 900;
+            color: #ffffff;
+            letter-spacing: -1px;
+        }
+
+        .result-unit {
+            font-size: 15px;
+            font-weight: 700;
+            color: #6ee7b7;
+        }
+
+        .result-subinfo {
+            border-top: 1px solid rgba(6, 78, 59, 0.8);
+            padding-top: 8px;
+            margin-top: 6px;
+            font-size: 10px;
+            color: rgba(167, 243, 208, 0.8);
+            display: -webkit-box;
+            display: -webkit-flex;
+            display: -ms-flexbox;
+            display: flex;
+            -webkit-box-orient: vertical;
+            -webkit-box-direction: normal;
+            -webkit-flex-direction: column;
+            -ms-flex-direction: column;
+            flex-direction: column;
+            gap: 4px;
+            -webkit-box-align: center;
+            -webkit-align-items: center;
+            -ms-flex-align: center;
+            align-items: center;
+        }
+
+        .result-subinfo strong {
+            color: #ffffff;
+        }
+
+        /* BOTOES RÁPIDOS E AÇÕES */
+        .quick-buttons {
+            display: -webkit-box;
+            display: -webkit-flex;
+            display: -ms-flexbox;
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-quick {
+            -webkit-box-flex: 1;
+            -webkit-flex: 1;
+            -ms-flex: 1;
+            flex: 1;
+            padding: 8px 4px;
+            background-color: rgba(30, 41, 59, 0.8);
+            border: 1px solid #334155;
+            color: #cbd5e1;
+            font-size: 11px;
+            font-weight: 700;
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn-reset {
+            padding: 8px 12px;
+            background-color: rgba(30, 41, 59, 0.8);
+            border: 1px solid #334155;
+            color: #94a3b8;
+            border-radius: 10px;
+            cursor: pointer;
+            display: -webkit-box;
+            display: -webkit-flex;
+            display: -ms-flexbox;
+            display: flex;
+            -webkit-box-align: center;
+            -webkit-align-items: center;
+            -ms-flex-align: center;
+            align-items: center;
+            -webkit-box-pack: center;
+            -webkit-justify-content: center;
+            -ms-flex-pack: center;
+            justify-content: center;
+        }
+
+        .btn-reset-full {
+            width: 100%;
+            padding: 10px;
+            background-color: rgba(30, 41, 59, 0.8);
+            border: 1px solid #334155;
+            color: #94a3b8;
+            font-size: 11px;
+            font-weight: 700;
+            border-radius: 10px;
+            cursor: pointer;
+            display: -webkit-box;
+            display: -webkit-flex;
+            display: -ms-flexbox;
+            display: flex;
+            -webkit-box-align: center;
+            -webkit-align-items: center;
+            -ms-flex-align: center;
+            align-items: center;
+            -webkit-box-pack: center;
+            -webkit-justify-content: center;
+            -ms-flex-pack: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .grid-calibres {
+            display: -webkit-box;
+            display: -webkit-flex;
+            display: -ms-flexbox;
+            display: flex;
+            gap: 6px;
+            background-color: rgba(9, 13, 22, 0.8);
+            padding: 4px;
+            border-radius: 10px;
+            border: 1px solid #1e293b;
+        }
+
+        .btn-calibre {
+            -webkit-box-flex: 1;
+            -webkit-flex: 1;
+            -ms-flex: 1;
+            flex: 1;
+            padding: 6px;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: #94a3b8;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            display: -webkit-box;
+            display: -webkit-flex;
+            display: -ms-flexbox;
+            display: flex;
+            -webkit-box-orient: vertical;
+            -webkit-box-direction: normal;
+            -webkit-flex-direction: column;
+            -ms-flex-direction: column;
+            flex-direction: column;
+            -webkit-box-align: center;
+            -webkit-align-items: center;
+            -ms-flex-align: center;
+            align-items: center;
+        }
+
+        .btn-calibre span.sub {
+            font-size: 8px;
+            font-weight: 400;
+            opacity: 0.7;
+        }
+
+        .btn-calibre.active {
+            background-color: rgba(249, 115, 22, 0.22);
+            border-color: rgba(249, 115, 22, 0.55);
+            color: #f97316;
+        }
+
+        .svg-icon {
+            width: 16px;
+            height: 16px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== MENU INICIAL (HUB) ==================== -->
+    <div id="screen-menu" class="app-screen active">
+        <header>
+            <div class="badge-brand" style="margin-bottom: 8px;">
+                <svg class="svg-icon" style="color:#f97316" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <span>JC</span>
+            </div>
+            <h1 class="title-main">Calculadoras</h1>
+            <p class="subtitle-main">Selecione o Cálculo Desejado</p>
+        </header>
+
+        <main>
+            <button type="button" onclick="abrirApp('screen-energia')" class="btn-hub">
+                <div class="btn-hub-content">
+                    <div class="btn-hub-icon">
+                        <svg class="svg-icon" style="width:24px; height:24px;" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    </div>
+                    <div>
+                        <span class="btn-hub-title">ENERGIA CINÉTICA</span>
+                        <span class="btn-hub-sub">Massa, Velocidade e Joules</span>
+                    </div>
+                </div>
+                <svg class="svg-icon" style="color:#64748b" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+
+            <button type="button" onclick="abrirApp('screen-peso')" class="btn-hub">
+                <div class="btn-hub-content">
+                    <div class="btn-hub-icon">
+                        <svg class="svg-icon" style="width:24px; height:24px;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg>
+                    </div>
+                    <div>
+                        <span class="btn-hub-title">PESO DO PROJÉTIL</span>
+                        <span class="btn-hub-sub">Calibre, Energia e Massa</span>
+                    </div>
+                </div>
+                <svg class="svg-icon" style="color:#64748b" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+
+            <button type="button" onclick="abrirApp('screen-tarugo')" class="btn-hub">
+                <div class="btn-hub-content">
+                    <div class="btn-hub-icon">
+                        <svg class="svg-icon" style="width:24px; height:24px;" viewBox="0 0 24 24"><path d="M2 3h20v18H2zM6 8h12M6 12h12M6 16h12"/></svg>
+                    </div>
+                    <div>
+                        <span class="btn-hub-title">CORTE DE TARUGO</span>
+                        <span class="btn-hub-sub">Comprimento por Peso/Diâmetro</span>
+                    </div>
+                </div>
+                <svg class="svg-icon" style="color:#64748b" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+        </main>
+
+        <footer>
+            <p class="brand">JC</p>
+            <p class="sub">2027</p>
+        </footer>
+    </div>
+
+    <!-- ==================== APP 1: ENERGIA CINÉTICA ==================== -->
+    <div id="screen-energia" class="app-screen">
+        <header>
+            <div class="header-top">
+                <button type="button" onclick="voltarMenu()" class="btn-voltar">
+                    <svg class="svg-icon" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg> Voltar
+                </button>
+                <div class="badge-brand">
+                    <svg class="svg-icon" style="color:#f97316" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    <span>JC</span>
+                </div>
+            </div>
+            <h1 class="title-main" style="font-size: 16px;">Calculadora de Energia</h1>
+        </header>
+
+        <main>
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-header-left">
+                        <svg class="svg-icon" style="color:#f97316" viewBox="0 0 24 24"><path d="M12 3v18m9-9H3"/></svg>
+                        <span>PESO DO PROJÉTIL</span>
+                    </div>
+                    <span class="tag-sync">Sincronizado</span>
+                </div>
+                <div class="field-group">
+                    <span class="field-label">Em Grains (gr):</span>
+                    <div class="input-wrapper">
+                        <input type="number" id="e_pesoGrains" step="0.1" value="25.0" class="input-field">
+                        <span class="input-unit">gr</span>
+                    </div>
+                </div>
+                <div class="field-group">
+                    <span class="field-label">Em Gramas (g):</span>
+                    <div class="input-wrapper">
+                        <input type="number" id="e_pesoGramas" step="0.001" value="1.620" class="input-field">
+                        <span class="input-unit">g</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-header-left">
+                        <svg class="svg-icon" style="color:#f97316" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        <span>VELOCIDADE DO PROJÉTIL</span>
+                    </div>
+                    <span class="tag-sync">Sincronizado</span>
+                </div>
+                <div class="field-group">
+                    <span class="field-label">Em Metros por Segundo (m/s):</span>
+                    <div class="input-wrapper">
+                        <input type="number" id="e_velocidadeMS" step="0.1" value="280.0" class="input-field">
+                        <span class="input-unit">m/s</span>
+                    </div>
+                </div>
+                <div class="field-group">
+                    <span class="field-label">Em Pés por Segundo (FPS):</span>
+                    <div class="input-wrapper">
+                        <input type="number" id="e_velocidadeFPS" step="1" value="918" class="input-field">
+                        <span class="input-unit">FPS</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-result">
+                <span class="result-title">
+                    <svg class="svg-icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Energia Cinética
+                </span>
+                <div class="result-value-container">
+                    <span id="e_resultadoJoules" class="result-value">63.50</span>
+                    <span class="result-unit">Joules</span>
+                </div>
+                <div class="result-subinfo">
+                    <span>Equivalente: <strong id="e_resultadoFtLbs">46.84 ft-lbs</strong></span>
+                </div>
+            </div>
+
+            <div class="quick-buttons">
+                <button type="button" onclick="e_definirVelocidadeRapida(250)" class="btn-quick">250 m/s</button>
+                <button type="button" onclick="e_definirVelocidadeRapida(280)" class="btn-quick">280 m/s</button>
+                <button type="button" onclick="e_definirVelocidadeRapida(300)" class="btn-quick">300 m/s</button>
+                <button type="button" onclick="e_resetarValores()" class="btn-reset">
+                    <svg class="svg-icon" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                </button>
+            </div>
+        </main>
+
+        <footer>
+            <p class="brand">JC</p>
+        </footer>
+    </div>
+
+    <!-- ==================== APP 2: PESO DO PROJÉTIL ==================== -->
+    <div id="screen-peso" class="app-screen">
+        <header>
+            <div class="header-top">
+                <button type="button" onclick="voltarMenu()" class="btn-voltar">
+                    <svg class="svg-icon" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg> Voltar
+                </button>
+                <div class="badge-brand">
+                    <svg class="svg-icon" style="color:#f97316" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg>
+                    <span>JC</span>
+                </div>
+            </div>
+            <h1 class="title-main" style="font-size: 16px;">Calculadora de Peso</h1>
+        </header>
+
+        <main>
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-header-left">
+                        <svg class="svg-icon" style="color:#f97316" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+                        <span>CALIBRE NOMINAL</span>
+                    </div>
+                    <span id="p_calibreDisplay" style="font-size: 10px; color: #94a3b8;">Ø 5.5 mm (.22)</span>
+                </div>
+                <div class="grid-calibres">
+                    <button type="button" onclick="p_selecionarCalibre(4.5)" id="p_btnCal45" class="btn-calibre">
+                        <span>4.5 mm</span><span class="sub">.177</span>
+                    </button>
+                    <button type="button" onclick="p_selecionarCalibre(5.5)" id="p_btnCal55" class="btn-calibre active">
+                        <span>5.5 mm</span><span class="sub">.22</span>
+                    </button>
+                    <button type="button" onclick="p_selecionarCalibre(6.35)" id="p_btnCal635" class="btn-calibre">
+                        <span>6.35 mm</span><span class="sub">.25</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-header-left">
+                        <svg class="svg-icon" style="color:#f97316" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                        <span>FORÇA / ENERGIA DESEJADA</span>
+                    </div>
+                </div>
+                <div class="field-group">
+                    <div class="input-wrapper">
+                        <input type="number" id="p_energiaJoules" step="0.5" value="40.0" class="input-field">
+                        <span class="input-unit">J</span>
+                    </div>
+                </div>
+                <div class="quick-buttons" style="margin-top: 8px;">
+                    <button type="button" onclick="p_definirEnergiaRapida(20)" class="btn-quick" style="padding: 4px; font-size: 10px;">20 J</button>
+                    <button type="button" onclick="p_definirEnergiaRapida(40)" class="btn-quick" style="padding: 4px; font-size: 10px;">40 J</button>
+                    <button type="button" onclick="p_definirEnergiaRapida(60)" class="btn-quick" style="padding: 4px; font-size: 10px;">60 J</button>
+                    <button type="button" onclick="p_definirEnergiaRapida(80)" class="btn-quick" style="padding: 4px; font-size: 10px;">80 J</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-header-left">
+                        <svg class="svg-icon" style="color:#f97316" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        <span>VELOCIDADE DESEJADA</span>
+                    </div>
+                </div>
+                <div class="field-group">
+                    <span class="field-label">Em Metros por Segundo (m/s):</span>
+                    <div class="input-wrapper">
+                        <input type="number" id="p_velocidadeMS" step="0.5" value="290.0" class="input-field">
+                        <span class="input-unit">m/s</span>
+                    </div>
+                </div>
+                <div class="field-group">
+                    <span class="field-label">Em Pés por Segundo (FPS):</span>
+                    <div class="input-wrapper">
+                        <input type="number" id="p_velocidadeFPS" step="1" value="951" class="input-field">
+                        <span class="input-unit">FPS</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-result">
+                <span class="result-title">
+                    <svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 3v18m9-9H3"/></svg> Peso Ideal do Projétil
+                </span>
+                <div class="result-value-container">
+                    <span id="p_resultadoGrains" class="result-value">14.68</span>
+                    <span class="result-unit">gr</span>
+                </div>
+                <div class="result-subinfo">
+                    <span>Peso equivalente: <strong id="p_resultadoGramas">0.951 g</strong></span>
+                    <span>Comprimento estimado do tarugo: <strong id="p_resultadoComprimento">3.53 mm</strong></span>
+                </div>
+            </div>
+
+            <button type="button" onclick="p_resetarValores()" class="btn-reset-full">
+                <svg class="svg-icon" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg> Resetar Parâmetros Padrão
+            </button>
+        </main>
+
+        <footer>
+            <p class="brand">JC</p>
+        </footer>
+    </div>
+
+    <!-- ==================== APP 3: CORTE DE TARUGO ==================== -->
+    <div id="screen-tarugo" class="app-screen">
+        <header>
+            <div class="header-top">
+                <button type="button" onclick="voltarMenu()" class="btn-voltar">
+                    <svg class="svg-icon" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg> Voltar
+                </button>
+                <div class="badge-brand">
+                    <svg class="svg-icon" style="color:#f97316" viewBox="0 0 24 24"><path d="M2 3h20v18H2zM6 8h12M6 12h12M6 16h12"/></svg>
+                    <span>JC</span>
+                </div>
+            </div>
+            <h1 class="title-main" style="font-size: 16px;">Calculadora de Corte</h1>
+        </header>
+
+        <main>
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-header-left">
+                        <svg class="svg-icon" style="color:#f97316" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+                        <span>DIÂMETRO DO TARUGO</span>
+                    </div>
+                </div>
+                <div class="field-group">
+                    <div class="input-wrapper">
+                        <input type="number" id="t_diametro" step="0.1" value="5.0" class="input-field">
+                        <span class="input-unit">mm</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-header-left">
+                        <svg class="svg-icon" style="color:#f97316" viewBox="0 0 24 24"><path d="M12 3v18m9-9H3"/></svg>
+                        <span>PESO DESEJADO</span>
+                    </div>
+                    <span class="tag-sync">Sincronizado</span>
+                </div>
+                <div class="field-group">
+                    <span class="field-label">Em Grains (gr):</span>
+                    <div class="input-wrapper">
+                        <input type="number" id="t_pesoGrains" step="0.1" value="25.0" class="input-field">
+                        <span class="input-unit">gr</span>
+                    </div>
+                </div>
+                <div class="field-group">
+                    <span class="field-label">Em Gramas (g):</span>
+                    <div class="input-wrapper">
+                        <input type="number" id="t_pesoGramas" step="0.001" value="1.620" class="input-field">
+                        <span class="input-unit">g</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-header-left">
+                        <svg class="svg-icon" style="color:#f97316" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                        <span>ADICIONAL / TOLERÂNCIA</span>
+                    </div>
+                </div>
+                <div class="field-group">
+                    <div class="input-wrapper">
+                        <input type="number" id="t_margem" step="0.1" value="0.3" class="input-field">
+                        <span class="input-unit">gr</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-result">
+                <span class="result-title">
+                    <svg class="svg-icon" viewBox="0 0 24 24"><path d="M2 3h20v18H2zM6 8h12M6 12h12M6 16h12"/></svg> Comprimento Ideal de Corte
+                </span>
+                <div class="result-value-container">
+                    <span id="t_resultadoComprimento" class="result-value">7.55</span>
+                    <span class="result-unit">mm</span>
+                </div>
+                <div class="result-subinfo" style="-webkit-box-orient: horizontal; -webkit-flex-direction: row; flex-direction: row; -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center; gap: 12px;">
+                    <span>Peso Total: <strong id="t_totalGrainsDisplay">25.3 gr</strong></span>
+                    <span>•</span>
+                    <span><strong id="t_totalGramasDisplay">1.639 g</strong></span>
+                </div>
+            </div>
+
+            <div class="quick-buttons">
+                <button type="button" onclick="t_definirPesoRapido(16.0)" class="btn-quick">16 gr</button>
+                <button type="button" onclick="t_definirPesoRapido(25.0)" class="btn-quick">25 gr</button>
+                <button type="button" onclick="t_definirPesoRapido(50.0)" class="btn-quick">50 gr</button>
+                <button type="button" onclick="t_resetarValores()" class="btn-reset">
+                    <svg class="svg-icon" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                </button>
+            </div>
+        </main>
+
+        <footer>
+            <p class="brand">JC</p>
+        </footer>
+    </div>
+
+    <script>
+        function ocultarTodasTelas() {
+            var screens = document.getElementsByClassName('app-screen');
+            for (var i = 0; i < screens.length; i++) {
+                screens[i].className = 'app-screen';
+            }
+        }
+
+        function abrirApp(screenId) {
+            ocultarTodasTelas();
+            var target = document.getElementById(screenId);
+            if (target) {
+                target.className = 'app-screen active';
+                window.scrollTo(0, 0);
+            }
+        }
+
+        function voltarMenu() {
+            ocultarTodasTelas();
+            var menu = document.getElementById('screen-menu');
+            if (menu) {
+                menu.className = 'app-screen active';
+                window.scrollTo(0, 0);
+            }
+        }
+
+        var GRAIN_PARA_GRAMA = 0.06479891;
+        var GRAIN_PARA_KG = 0.00006479891;
+        var MS_PARA_FPS = 3.28084;
+        var JOULES_PARA_FTLBS = 0.737562;
+        var DENSIDADE_CHUMBO_G_MM3 = 0.01134;
+
+        function setTxt(id, val) {
+            var el = document.getElementById(id);
+            if (el) el.textContent = val;
+        }
+
+        function getNum(id) {
+            var el = document.getElementById(id);
+            if (!el) return 0;
+            var v = parseFloat(el.value);
+            return isNaN(v) ? 0 : v;
+        }
+
+        var e_editandoGramas = false;
+        var e_editandoFPS = false;
+
+        function e_calcularEnergia() {
+            var pesoGrains = getNum('e_pesoGrains');
+            var velocidadeMS = getNum('e_velocidadeMS');
+
+            if (pesoGrains <= 0 || velocidadeMS <= 0) {
+                setTxt('e_resultadoJoules', '0.00');
+                setTxt('e_resultadoFtLbs', '0.00 ft-lbs');
+                return;
+            }
+
+            var massaKG = pesoGrains * GRAIN_PARA_KG;
+            var joules = 0.5 * massaKG * Math.pow(velocidadeMS, 2);
+            var ftLbs = joules * JOULES_PARA_FTLBS;
+
+            setTxt('e_resultadoJoules', joules.toFixed(2));
+            setTxt('e_resultadoFtLbs', ftLbs.toFixed(2) + ' ft-lbs');
+        }
+
+        function e_onInputGrains() {
+            if (e_editandoGramas) return;
+            var elGr = document.getElementById('e_pesoGrains');
+            var elGm = document.getElementById('e_pesoGramas');
+            if (elGr && elGm) {
+                var val = parseFloat(elGr.value);
+                elGm.value = !isNaN(val) ? (val * GRAIN_PARA_GRAMA).toFixed(3) : '';
+            }
+            e_calcularEnergia();
+        }
+
+        function e_onInputGramas() {
+            e_editandoGramas = true;
+            var elGr = document.getElementById('e_pesoGrains');
+            var elGm = document.getElementById('e_pesoGramas');
+            if (elGr && elGm) {
+                var val = parseFloat(elGm.value);
+                elGr.value = !isNaN(val) ? (val / GRAIN_PARA_GRAMA).toFixed(2) : '';
+            }
+            e_calcularEnergia();
+            e_editandoGramas = false;
+        }
+
+        function e_onInputMS() {
+            if (e_editandoFPS) return;
+            var elMS = document.getElementById('e_velocidadeMS');
+            var elFPS = document.getElementById('e_velocidadeFPS');
+            if (elMS && elFPS) {
+                var val = parseFloat(elMS.value);
+                elFPS.value = !isNaN(val) ? Math.round(val * MS_PARA_FPS) : '';
+            }
+            e_calcularEnergia();
+        }
+
+        function e_onInputFPS() {
+            e_editandoFPS = true;
+            var elMS = document.getElementById('e_velocidadeMS');
+            var elFPS = document.getElementById('e_velocidadeFPS');
+            if (elMS && elFPS) {
+                var val = parseFloat(elFPS.value);
+                elMS.value = !isNaN(val) ? (val / MS_PARA_FPS).toFixed(1) : '';
+            }
+            e_calcularEnergia();
+            e_editandoFPS = false;
+        }
+
+        function e_definirVelocidadeRapida(ms) {
+            var elMS = document.getElementById('e_velocidadeMS');
+            var elFPS = document.getElementById('e_velocidadeFPS');
+            if (elMS) elMS.value = ms.toFixed(1);
+            if (elFPS) elFPS.value = Math.round(ms * MS_PARA_FPS);
+            e_calcularEnergia();
+        }
+
+        function e_resetarValores() {
+            var elGr = document.getElementById('e_pesoGrains');
+            var elGm = document.getElementById('e_pesoGramas');
+            if (elGr) elGr.value = '25.0';
+            if (elGm) elGm.value = (25.0 * GRAIN_PARA_GRAMA).toFixed(3);
+            e_definirVelocidadeRapida(280);
+        }
+
+        var p_calibreSelecionado = 5.5;
+        var p_editandoFPS = false;
+
+        function p_selecionarCalibre(calibre) {
+            p_calibreSelecionado = calibre;
+            var b45 = document.getElementById('p_btnCal45');
+            var b55 = document.getElementById('p_btnCal55');
+            var b635 = document.getElementById('p_btnCal635');
+
+            if (b45) b45.className = 'btn-calibre';
+            if (b55) b55.className = 'btn-calibre';
+            if (b635) b635.className = 'btn-calibre';
+
+            if (calibre === 4.5 && b45) {
+                b45.className = 'btn-calibre active';
+                setTxt('p_calibreDisplay', 'Ø 4.5 mm (.177)');
+            } else if (calibre === 5.5 && b55) {
+                b55.className = 'btn-calibre active';
+                setTxt('p_calibreDisplay', 'Ø 5.5 mm (.22)');
+            } else if (calibre === 6.35 && b635) {
+                b635.className = 'btn-calibre active';
+                setTxt('p_calibreDisplay', 'Ø 6.35 mm (.25)');
+            }
+
+            p_calcularPeso();
+        }
+
+        function p_calcularPeso() {
+            var energiaJ = getNum('p_energiaJoules');
+            var velocidadeMS = getNum('p_velocidadeMS');
+
+            if (energiaJ <= 0 || velocidadeMS <= 0) {
+                setTxt('p_resultadoGrains', '0.00');
+                setTxt('p_resultadoGramas', '0.000 g');
+                setTxt('p_resultadoComprimento', '0.00 mm');
+                return;
+            }
+
+            var massaKG = (2 * energiaJ) / Math.pow(velocidadeMS, 2);
+            var massaGramas = massaKG * 1000;
+            var massaGrains = massaGramas / GRAIN_PARA_GRAMA;
+
+            var raioMM = p_calibreSelecionado / 2;
+            var areaSecaoMM2 = Math.PI * Math.pow(raioMM, 2);
+            var volumeMM3 = massaGramas / DENSIDADE_CHUMBO_G_MM3;
+            var comprimentoMM = volumeMM3 / areaSecaoMM2;
+
+            setTxt('p_resultadoGrains', massaGrains.toFixed(2));
+            setTxt('p_resultadoGramas', massaGramas.toFixed(3) + ' g');
+            setTxt('p_resultadoComprimento', comprimentoMM.toFixed(2) + ' mm');
+        }
+
+        function p_onInputMS() {
+            if (p_editandoFPS) return;
+            var elMS = document.getElementById('p_velocidadeMS');
+            var elFPS = document.getElementById('p_velocidadeFPS');
+            if (elMS && elFPS) {
+                var valMS = parseFloat(elMS.value);
+                elFPS.value = !isNaN(valMS) ? Math.round(valMS * MS_PARA_FPS) : '';
+            }
+            p_calcularPeso();
+        }
+
+        function p_onInputFPS() {
+            p_editandoFPS = true;
+            var elMS = document.getElementById('p_velocidadeMS');
+            var elFPS = document.getElementById('p_velocidadeFPS');
+            if (elMS && elFPS) {
+                var valFPS = parseFloat(elFPS.value);
+                elMS.value = !isNaN(valFPS) ? (valFPS / MS_PARA_FPS).toFixed(1) : '';
+            }
+            p_calcularPeso();
+            p_editandoFPS = false;
+        }
+
+        function p_definirEnergiaRapida(joules) {
+            var elJ = document.getElementById('p_energiaJoules');
+            if (elJ) elJ.value = joules.toFixed(1);
+            p_calcularPeso();
+        }
+
+        function p_definirVelocidadePadrao() {
+            var elMS = document.getElementById('p_velocidadeMS');
+            var elFPS = document.getElementById('p_velocidadeFPS');
+            if (elMS) elMS.value = '290.0';
+            if (elFPS) elFPS.value = Math.round(290 * MS_PARA_FPS);
+            p_calcularPeso();
+        }
+
+        function p_resetarValores() {
+            var elJ = document.getElementById('p_energiaJoules');
+            if (elJ) elJ.value = '40.0';
+            p_definirVelocidadePadrao();
+            p_selecionarCalibre(5.5);
+        }
+
+        var BASE_MEDIDA_MM = 7.55;
+        var BASE_PESO_GRAINS = 25.3;
+        var BASE_DIAMETRO_MM = 5.0;
+        var t_editandoGramas = false;
+
+        function t_calcularComprimento() {
+            var diametro = getNum('t_diametro');
+            var pesoGrains = getNum('t_pesoGrains');
+            var margem = getNum('t_margem');
+
+            if (diametro <= 0 || pesoGrains <= 0) {
+                setTxt('t_resultadoComprimento', '0.00');
+                setTxt('t_totalGrainsDisplay', '0.0 gr');
+                setTxt('t_totalGramasDisplay', '0.000 g');
+                return;
+            }
+
+            var pesoTotalGrains = pesoGrains + margem;
+            var pesoTotalGramas = pesoTotalGrains * GRAIN_PARA_GRAMA;
+
+            var fatorDiametro = Math.pow(BASE_DIAMETRO_MM / diametro, 2);
+            var comprimentoMM = (pesoTotalGrains / BASE_PESO_GRAINS) * BASE_MEDIDA_MM * fatorDiametro;
+
+            setTxt('t_resultadoComprimento', comprimentoMM.toFixed(2));
+            setTxt('t_totalGrainsDisplay', pesoTotalGrains.toFixed(1) + ' gr');
+            setTxt('t_totalGramasDisplay', pesoTotalGramas.toFixed(3) + ' g');
+        }
+
+        function t_onInputGrains() {
+            if (t_editandoGramas) return;
+            var elGr = document.getElementById('t_pesoGrains');
+            var elGm = document.getElementById('t_pesoGramas');
+            if (elGr && elGm) {
+                var val = parseFloat(elGr.value);
+                elGm.value = !isNaN(val) ? (val * GRAIN_PARA_GRAMA).toFixed(3) : '';
+            }
+            t_calcularComprimento();
+        }
+
+        function t_onInputGramas() {
+            t_editandoGramas = true;
+            var elGr = document.getElementById('t_pesoGrains');
+            var elGm = document.getElementById('t_pesoGramas');
+            if (elGr && elGm) {
+                var val = parseFloat(elGm.value);
+                elGr.value = !isNaN(val) ? (val / GRAIN_PARA_GRAMA).toFixed(2) : '';
+            }
+            t_calcularComprimento();
+            t_editandoGramas = false;
+        }
+
+        function t_definirPesoRapido(grains) {
+            var elGr = document.getElementById('t_pesoGrains');
+            var elGm = document.getElementById('t_pesoGramas');
+            if (elGr) elGr.value = grains.toFixed(1);
+            if (elGm) elGm.value = (grains * GRAIN_PARA_GRAMA).toFixed(3);
+            t_calcularComprimento();
+        }
+
+        function t_resetarValores() {
+            var elD = document.getElementById('t_diametro');
+            var elM = document.getElementById('t_margem');
+            if (elD) elD.value = '5.0';
+            if (elM) elM.value = '0.3';
+            t_definirPesoRapido(25.0);
+        }
+
+        function vincularEventos() {
+            var eGr = document.getElementById('e_pesoGrains');
+            var eGm = document.getElementById('e_pesoGramas');
+            var eMS = document.getElementById('e_velocidadeMS');
+            var eFPS = document.getElementById('e_velocidadeFPS');
+
+            if (eGr) { eGr.oninput = e_onInputGrains; eGr.onkeyup = e_onInputGrains; eGr.onchange = e_onInputGrains; }
+            if (eGm) { eGm.oninput = e_onInputGramas; eGm.onkeyup = e_onInputGramas; eGm.onchange = e_onInputGramas; }
+            if (eMS) { eMS.oninput = e_onInputMS; eMS.onkeyup = e_onInputMS; eMS.onchange = e_onInputMS; }
+            if (eFPS) { eFPS.oninput = e_onInputFPS; eFPS.onkeyup = e_onInputFPS; eFPS.onchange = e_onInputFPS; }
+
+            var pEJ = document.getElementById('p_energiaJoules');
+            var pMS = document.getElementById('p_velocidadeMS');
+            var pFPS = document.getElementById('p_velocidadeFPS');
+
+            if (pEJ) { pEJ.oninput = p_calcularPeso; pEJ.onkeyup = p_calcularPeso; pEJ.onchange = p_calcularPeso; }
+            if (pMS) { pMS.oninput = p_onInputMS; pMS.onkeyup = p_onInputMS; pMS.onchange = p_onInputMS; }
+            if (pFPS) { pFPS.oninput = p_onInputFPS; pFPS.onkeyup = p_onInputFPS; pFPS.onchange = p_onInputFPS; }
+
+            var tDia = document.getElementById('t_diametro');
+            var tGr = document.getElementById('t_pesoGrains');
+            var tGm = document.getElementById('t_pesoGramas');
+            var tMar = document.getElementById('t_margem');
+
+            if (tDia) { tDia.oninput = t_calcularComprimento; tDia.onkeyup = t_calcularComprimento; tDia.onchange = t_calcularComprimento; }
+            if (tGr) { tGr.oninput = t_onInputGrains; tGr.onkeyup = t_onInputGrains; tGr.onchange = t_onInputGrains; }
+            if (tGm) { tGm.oninput = t_onInputGramas; tGm.onkeyup = t_onInputGramas; tGm.onchange = t_onInputGramas; }
+            if (tMar) { tMar.oninput = t_calcularComprimento; tMar.onkeyup = t_calcularComprimento; tMar.onchange = t_calcularComprimento; }
+
+            e_calcularEnergia();
+            p_calcularPeso();
+            t_calcularComprimento();
+        }
+
+        if (document.readyState === 'complete' || document.readyState === 'interactive') {
+            vincularEventos();
+        } else {
+            window.onload = vincularEventos;
+        }
+    </script>
+</body>
+</html>
